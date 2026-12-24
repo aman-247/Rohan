@@ -1,0 +1,91 @@
+12.24 17:27
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11100e">
+<meta name="description" content="Rohan (Lucky) — personal space, projects, and things worth sharing.">
+<title>Rohan (Lucky) — Personal Website</title>
+<style>
+:root{--bg:#11100e;--panel:#1b1915;--gold:#c8a96b;--cream:#f3eee4;--muted:#aaa397;--line:rgba(200,169,107,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 7%;background:rgba(17,16,14,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{font-size:19px;letter-spacing:.08em}.brand span{color:var(--gold)}.links{display:flex;gap:28px;font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d1c9bb}.links a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--cream);padding:8px 12px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:140px 10% 80px;gap:7%}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(56px,8vw,112px);line-height:.94;font-weight:400;margin:25px 0}h1 em{color:var(--gold);font-weight:400}.lead{max-width:480px;color:var(--muted);font:16px/1.8 Arial,sans-serif}
+.actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}.btn{padding:15px 23px;border:1px solid var(--gold);background:var(--gold);color:#17130d;font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:.25s}.btn:hover{background:transparent;color:var(--gold);transform:translateY(-3px)}.btn.ghost{background:transparent;color:var(--cream);border-color:#65583f}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.portrait{height:min(66vh,610px);min-height:390px;position:relative;border:1px solid var(--line);padding:14px}.portrait-inner{height:100%;background:radial-gradient(ellipse at 50% 35%,#6c5638 0,#342a1d 34%,#171512 75%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.monogram{font-size:clamp(110px,20vw,230px);color:rgba(222,194,143,.72);font-style:italic}.portrait-inner:after{content:"";position:absolute;inset:12% 17%;border:1px solid rgba(220,190,133,.25);transform:rotate(8deg)}.portrait-caption{position:absolute;bottom:30px;left:30px;font:10px Arial,sans-serif;letter-spacing:.22em;color:#e7d7b7;text-transform:uppercase}
+section{padding:105px 10%;border-top:1px solid rgba(255,255,255,.06)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:45px}h2{font-size:clamp(36px,5vw,60px);font-weight:400;margin:12px 0 0}.section-note{max-width:330px;color:var(--muted);font:14px/1.7 Arial,sans-serif}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%}.about-grid p{font:16px/1.9 Arial,sans-serif;color:var(--muted);margin-top:0}.quote{font-size:30px;line-height:1.4;color:#e9dcc5;border-left:1px solid var(--gold);padding-left:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#211e18,#151411);min-height:260px;padding:28px;transition:.35s}.card:hover{transform:translateY(-8px);border-color:var(--gold)}.card .num{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.2em}.card h3{font-size:27px;font-weight:400;margin:48px 0 12px}.card p{font:13px/1.7 Arial,sans-serif;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px}.tile{min-height:250px;display:flex;align-items:end;padding:22px;background:linear-gradient(145deg,#766044,#282117 65%,#171512);border:1px solid var(--line);position:relative;overflow:hidden}.tile:nth-child(2){background:linear-gradient(145deg,#625b4b,#26231d 65%,#171512)}.tile:nth-child(3){background:linear-gradient(145deg,#73594a,#29201c 65%,#171512)}.tile:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(236,209,158,.28);border-radius:50%;right:-35px;top:-35px}.tile span{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;z-index:1}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%}.contact-info p{font:14px/1.8 Arial,sans-serif;color:var(--muted)}form{display:grid;gap:14px}input,textarea{width:100%;padding:16px;background:#1a1814;border:1px solid #514735;color:var(--cream);outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:130px;resize:vertical}.form-msg{font:12px Arial,sans-serif;color:var(--gold);min-height:18px}
+footer{padding:30px 10%;display:flex;justify-content:space-between;gap:15px;color:#827b70;font:11px Arial,sans-serif;letter-spacing:.1em;border-top:1px solid rgba(255,255,255,.06)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:20;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal-box{width:min(420px,100%);background:#1b1915;border:1px solid var(--gold);padding:30px}.modal-box h3{font-size:30px;font-weight:400;margin:0 0 20px}.modal-box form{margin-top:20px}.close{float:right;background:none;border:0;color:var(--cream);font-size:24px;cursor:pointer}.fine{font:11px/1.6 Arial,sans-serif;color:#968d7e}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.nav{padding:16px 6%}.links{display:none;position:absolute;top:62px;left:0;right:0;padding:22px 7%;background:#171512;flex-direction:column;gap:20px}.links.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:130px 7% 65px;gap:45px}.portrait{height:430px;min-height:0}.section-head{display:block}.section-note{margin-top:20px}.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.tile{min-height:220px}section{padding:75px 7%}footer{padding:25px 7%;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home">ROHAN <span>(LUCKY)</span></a>
+  <nav class="links" id="links"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <button class="menu" id="menu" aria-label="Toggle menu">Menu</button>
+</header>
+<main>
+<section class="hero" id="home" style="border:0">
+  <div class="reveal">
+    <div class="eyebrow">A personal space · Est. 2026</div>
+    <h1>Rohan<br><em>Lucky.</em></h1>
+    <p class="lead">A little about me, the things I care about, and the ideas I'm bringing to life. Welcome to my corner of the internet.</p>
+    <div class="actions"><a class="btn" href="#about">Discover more</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="portrait reveal"><div class="portrait-inner"><div class="monogram">R.</div><div class="portrait-caption">Personal portfolio · Rohan</div></div></div>
+</section>
+<section id="about">
+  <div class="section-head reveal"><div><div class="eyebrow">01 / The person</div><h2>More than a name.</h2></div><p class="section-note">A thoughtful introduction to who I am and what inspires me.</p></div>
+  <div class="about-grid reveal"><p>I'm Rohan — also known as Lucky. This website is my personal home online: a place to share my journey, showcase what I'm working on, and connect with good people. I'm always learning, exploring new ideas, and looking for the next meaningful thing to create.</p><div class="quote">“Stay curious. Move with purpose. Make it count.”</div></div>
+</section>
+<section id="highlights">
+  <div class="section-head reveal"><div><div class="eyebrow">02 / What matters</div><h2>My highlights.</h2></div><p class="section-note">A flexible space for your interests, achievements, services, or current projects.</p></div>
+  <div class="cards">
+    <article class="card reveal"><div class="num">01 — PASSION</div><h3>What I love</h3><p>Add the interests, hobbies, and subjects that make you who you are.</p></article>
+    <article class="card reveal"><div class="num">02 — JOURNEY</div><h3>What I've done</h3><p>Share milestones, experiences, achievements, and lessons along the way.</p></article>
+    <article class="card reveal"><div class="num">03 — NEXT</div><h3>What's ahead</h3><p>Show your goals, upcoming projects, and the ideas you're excited about.</p></article>
+  </div>
+</section>
+<section id="gallery">
+  <div class="section-head reveal"><div><div class="eyebrow">03 / Selected moments</div><h2>A visual journal.</h2></div><p class="section-note">Replace these elegant placeholders with your own photographs, projects, or products.</p></div>
+  <div class="gallery reveal"><div class="tile"><span>01 / Your story</span></div><div class="tile"><span>02 / Your world</span></div><div class="tile"><span>03 / Your work</span></div></div>
+</section>
+<section id="contact">
+  <div class="section-head reveal"><div><div class="eyebrow">04 / Say hello</div><h2>Let's connect.</h2></div></div>
+  <div class="contact-grid">
+    <div class="contact-info reveal"><p>Have a question, an idea, or simply want to say hello? Send a message using the form.</p><p class="fine">Add your preferred email address and social links here before publishing.</p><button class="btn ghost" id="loginOpen">Login / Sign up</button></div>
+    <form id="contactForm" class="reveal"><input name="name" placeholder="Your name" required><input type="email" name="email" placeholder="Your email" required><textarea name="message" placeholder="Your message..." required></textarea><button class="btn" type="submit">Send message</button><div class="form-msg" id="contactMsg" role="status"></div></form>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 ROHAN (LUCKY)</span><span>MADE WITH PURPOSE · PERSONAL WEBSITE</span></footer>
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="modal-box"><button class="close" id="closeModal" aria-label="Close">×</button><div class="eyebrow">MEMBER ACCESS</div><h3 id="authTitle">Welcome back.</h3><p class="fine">This is a front-end preview. Secure account creation and sign-in need a backend/authentication provider.</p><form id="authForm"><input type="email" placeholder="Email address" required><input type="password" placeholder="Password" minlength="8" required><button class="btn" type="submit">Continue</button><div class="form-msg" id="authMsg"></div></form></div>
+</div>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const modal=document.getElementById('authModal');
+document.getElementById('loginOpen').onclick=()=>modal.classList.add('show');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('contactMsg').textContent='Thanks! Connect this form to an email service or backend to receive messages.';e.target.reset()});
+document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('authMsg').textContent='Preview only — connect a secure authentication service to enable accounts.'});
+</script>
+</body>
+</html>
+
